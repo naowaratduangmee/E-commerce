@@ -1,0 +1,149 @@
+:root {
+  --bg0: #FFFDFB;      /* สีครีมขาวสะอาด */
+  --bg1: #F7EDE2;      /* สีเบจนุ่มๆ */
+  --panel: rgba(255, 255, 255, 0.9);
+  --text: #5D4037;
+  --muted: #8D6E63;
+  --cyan: #FF9F1C;     /* ส้มสดใส */
+  --mag: #2EC4B6;      /* เขียวเทอร์ควอยซ์ */
+  --amber: #FFBF69;
+  --line: rgba(255, 159, 28, 0.2);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Noto Sans Thai", sans-serif;
+  background: 
+    radial-gradient(circle at top left, rgba(255,159,28,0.1), transparent 40%),
+    radial-gradient(circle at top right, rgba(46,196,182,0.1), transparent 40%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  min-height: 100vh;
+}
+
+/* --- Layout: จัดการให้อยู่กึ่งกลางหน้าจอพอดี --- */
+main {
+  display: flex;
+  justify-content: center; /* จัดกึ่งกลางแนวนอน */
+  align-items: center;     /* จัดกึ่งกลางแนวตั้ง (ถ้าต้องการ) */
+  padding: 40px 20px;
+}
+
+#companyList {
+  /* ล็อคให้แสดง 4 คอลัมน์ และกว้างไม่เกิน 1100px */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px; 
+  margin: 0 auto; /* ช่วยดันให้อยู่กลางหน้ากระดาษ */
+}
+
+/* --- Card Styles --- */
+#companyList article {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 30px 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(141, 110, 99, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#companyList article:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(255, 159, 28, 0.2);
+  border-color: var(--cyan);
+}
+
+/* เส้นสีสดใสด้านบน */
+#companyList article::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--cyan), var(--mag));
+  border-radius: 20px 20px 0 0;
+}
+
+#companyList article img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+#companyList article h2 {
+  font-size: 20px;
+  margin: 10px 0;
+  color: #4E342E;
+}
+
+#companyList article p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 20px;
+  /* ล็อคความสูงบรรยายให้เท่ากันเพื่อให้ปุ่มตรงกัน */
+  min-height: 80px; 
+}
+
+/* ปุ่มกดสไตล์มนๆ */
+.open-btn {
+  background: linear-gradient(135deg, var(--cyan), var(--amber));
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.open-btn:hover {
+  filter: saturate(1.2);
+  transform: scale(1.05);
+}
+
+/* ปรับแต่งสำหรับหน้าจอมือถือให้เหลือ 1 หรือ 2 คอลัมน์อัตโนมัติ */
+@media (max-width: 900px) {
+  #companyList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  #companyList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- ปรับแต่งส่วนหัวให้อยู่ตรงกลาง --- */
+header {
+    text-align: center; /* จัดตัวอักษรให้อยู่กึ่งกลาง */
+    padding: 40px 20px 20px; /* เพิ่มระยะห่างด้านบนและล่าง */
+    width: 100%;
+}
+
+header h1 {
+    margin: 0 auto 10px; /* จัดกึ่งกลางและเว้นระยะล่าง */
+    font-size: 32px;
+    color: #5D4037; /* สีน้ำตาลเข้มตามธีม */
+}
+
+header p {
+    margin: 0 auto 30px; /* จัดกึ่งกลางและเว้นระยะก่อนถึงการ์ด */
+    font-size: 16px;
+    color: #8D6E63;
+}
+
+/* แถม: ปรับ footer ให้อยู่กึ่งกลางด้วย */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #8D6E63;
+    width: 100%;
+}
