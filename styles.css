@@ -1,11 +1,11 @@
 :root {
-  --bg0: #FFFDFB;      /* สีครีมขาวสะอาด */
-  --bg1: #F7EDE2;      /* สีเบจนุ่มๆ */
+  --bg0: #FFFDFB;      
+  --bg1: #F7EDE2;      
   --panel: rgba(255, 255, 255, 0.9);
   --text: #5D4037;
   --muted: #8D6E63;
-  --cyan: #FF9F1C;     /* ส้มสดใส */
-  --mag: #2EC4B6;      /* เขียวเทอร์ควอยซ์ */
+  --cyan: #FF9F1C;     
+  --mag: #2EC4B6;      
   --amber: #FFBF69;
   --line: rgba(255, 159, 28, 0.2);
 }
@@ -21,25 +21,22 @@ body {
   min-height: 100vh;
 }
 
-/* --- Layout: จัดการให้อยู่กึ่งกลางหน้าจอพอดี --- */
 main {
   display: flex;
-  justify-content: center; /* จัดกึ่งกลางแนวนอน */
-  align-items: center;     /* จัดกึ่งกลางแนวตั้ง (ถ้าต้องการ) */
+  justify-content: center; 
+  align-items: center;     
   padding: 40px 20px;
 }
 
 #companyList {
-  /* ล็อคให้แสดง 4 คอลัมน์ และกว้างไม่เกิน 1100px */
   display: grid;
   grid-template-columns: repeat(4, 1fr); 
   gap: 20px;
   width: 100%;
   max-width: 1100px; 
-  margin: 0 auto; /* ช่วยดันให้อยู่กลางหน้ากระดาษ */
+  margin: 0 auto; 
 }
 
-/* --- Card Styles --- */
 #companyList article {
   position: relative;
   background: var(--panel);
@@ -60,7 +57,6 @@ main {
   border-color: var(--cyan);
 }
 
-/* เส้นสีสดใสด้านบน */
 #companyList article::before {
   content: "";
   position: absolute;
@@ -88,11 +84,9 @@ main {
   line-height: 1.6;
   color: var(--muted);
   margin-bottom: 20px;
-  /* ล็อคความสูงบรรยายให้เท่ากันเพื่อให้ปุ่มตรงกัน */
   min-height: 80px; 
 }
 
-/* ปุ่มกดสไตล์มนๆ */
 .open-btn {
   background: linear-gradient(135deg, var(--cyan), var(--amber));
   color: white;
@@ -109,7 +103,6 @@ main {
   transform: scale(1.05);
 }
 
-/* ปรับแต่งสำหรับหน้าจอมือถือให้เหลือ 1 หรือ 2 คอลัมน์อัตโนมัติ */
 @media (max-width: 900px) {
   #companyList {
     grid-template-columns: repeat(2, 1fr);
@@ -121,26 +114,24 @@ main {
   }
 }
 
-/* --- ปรับแต่งส่วนหัวให้อยู่ตรงกลาง --- */
 header {
-    text-align: center; /* จัดตัวอักษรให้อยู่กึ่งกลาง */
-    padding: 40px 20px 20px; /* เพิ่มระยะห่างด้านบนและล่าง */
+    text-align: center; 
+    padding: 40px 20px 20px; 
     width: 100%;
 }
 
 header h1 {
-    margin: 0 auto 10px; /* จัดกึ่งกลางและเว้นระยะล่าง */
+    margin: 0 auto 10px; 
     font-size: 32px;
-    color: #5D4037; /* สีน้ำตาลเข้มตามธีม */
+    color: #5D4037; 
 }
 
 header p {
-    margin: 0 auto 30px; /* จัดกึ่งกลางและเว้นระยะก่อนถึงการ์ด */
+    margin: 0 auto 30px; 
     font-size: 16px;
     color: #8D6E63;
 }
 
-/* แถม: ปรับ footer ให้อยู่กึ่งกลางด้วย */
 footer {
     text-align: center;
     padding: 40px 0;
